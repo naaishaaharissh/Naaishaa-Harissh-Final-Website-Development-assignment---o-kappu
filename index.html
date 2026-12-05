@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kappu | Specialty Coffee, HSR Layout, Bengaluru</title>
+    <meta name="description" content="Kappu is a specialty coffee spot in HSR Layout, Bengaluru, by Brew Lore. Browse the menu and place an order request for takeaway or delivery.">
+
+    <!-- Google Fonts: Cormorant Garamond (headings) and DM Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- One external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== NAVIGATION (sticky) ========== -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="#home" class="nav-logo">
+                <img src="images/logo.png" alt="Kappu logo, the Kannada letter ಕ drawn as a coffee siphon" class="nav-logo-image">
+                <span class="nav-logo-text">Kappu</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="cart-button" id="cart-button" aria-label="Open your cart">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <a href="#menu" class="button button-gold nav-order">Order Now</a>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open the menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== WHOLE SITE (hidden while checkout is open) ========== -->
+    <div id="site-view">
+        <main>
+
+            <!-- ===== HERO ===== -->
+            <section class="hero" id="home">
+                <div class="hero-inner">
+                    <div class="hero-text">
+                        <p class="eyebrow reveal">HSR Layout, Bengaluru</p>
+                        <h1 class="reveal delay-1">Coffee, Crafted Differently.</h1>
+                        <p class="hero-paragraph reveal delay-2">Discover specialty coffee, thoughtful brewing and a little more to every cup.</p>
+                        <div class="button-row reveal delay-3">
+                            <a href="#menu" class="button button-gold">Explore Our Menu</a>
+                            <a href="#menu" class="button button-outline">Order Now</a>
+                        </div>
+                    </div>
+                    <div class="hero-photo reveal delay-2">
+                        <img src="images/latte-art.jpg" alt="A heart-shaped latte art cappuccino on a black Kappu saucer">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== INTRODUCTION ===== -->
+            <section class="section section-charcoal">
+                <div class="container two-columns">
+                    <div class="intro-text reveal">
+                        <p class="eyebrow">Welcome to Kappu</p>
+                        <h2>Coffee beyond the ordinary</h2>
+                        <p>Rooted in the idea of black coffee, Kappu is a space dedicated to exploring coffee beyond the ordinary. From carefully prepared espresso drinks to distinctive manual brews, every cup is an opportunity to experience something different.</p>
+                        <a href="#story" class="text-link">Read our story →</a>
+                    </div>
+                    <div class="intro-photo reveal delay-1">
+                        <img src="images/coffee-shelf.jpg" alt="Shelves at Kappu holding an AeroPress, a V60 dripper and bags of coffee beans">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== FEATURED DRINKS (cards are built by script.js) ===== -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-heading reveal">
+                        <p class="eyebrow">From the menu</p>
+                        <h2>Featured drinks</h2>
+                    </div>
+                    <div class="card-grid" id="featured-grid"></div>
+                    <p class="center-text reveal"><a href="#menu" class="text-link">View the full menu →</a></p>
+                </div>
+            </section>
+
+            <!-- ===== BREWING EXPERIENCE ===== -->
+            <section class="section section-charcoal">
+                <div class="container two-columns">
+                    <div class="brew-list reveal">
+                        <p class="eyebrow">Brewing experience</p>
+                        <h2>Four ways to brew</h2>
+                        <p>Besides espresso drinks, Kappu serves manual brews, hot or iced. Each one is a different way of making a cup.</p>
+                        <ul class="brew-methods">
+                            <li>Pour Over</li>
+                            <li>AeroPress</li>
+                            <li>Chemex</li>
+                            <li>French Press</li>
+                        </ul>
+                        <p class="small-note">Ask us for available microlots and bean options.</p>
+                        <a href="#menu" class="button button-gold" id="go-manual-brews">Order a manual brew</a>
+                    </div>
+                    <div class="brew-photo reveal delay-1">
+                        <img src="images/coffee-shelf.jpg" alt="An AeroPress and a V60 dripper on a shelf at Kappu">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== GALLERY PREVIEW ===== -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-heading reveal">
+                        <p class="eyebrow">Inside Kappu</p>
+                        <h2>A look around</h2>
+                    </div>
+                    <div class="preview-grid reveal">
+                        <img src="images/cafe-interior.jpg" alt="Kappu interior with warm light along the dark walls" class="gallery-image">
+                        <img src="images/latte-art.jpg" alt="Latte art on a black Kappu saucer" class="gallery-image">
+                        <img src="images/cafe-counter.jpg" alt="The Kappu coffee counter under amber lamps" class="gallery-image">
+                    </div>
+                    <p class="center-text reveal"><a href="#gallery" class="button button-outline">See the full gallery</a></p>
+                </div>
+            </section>
+
+            <!-- ===== FINAL CALL TO ACTION ===== -->
+            <section class="section section-charcoal cta-section">
+                <div class="container center-text reveal">
+                    <h2>Your next cup is waiting.</h2>
+                    <div class="button-row button-row-center">
+                        <a href="#menu" class="button button-gold">Explore Menu</a>
+                        <a href="#contact" class="button button-outline">Find Us</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== OUR STORY ===== -->
+            <section class="section" id="story">
+                <div class="container">
+                    <div class="section-heading reveal">
+                        <p class="eyebrow">Our story</p>
+                        <h2>ಕಪ್ಪು means black</h2>
+                    </div>
+
+                    <div class="two-columns story-top">
+                        <div class="story-logo reveal">
+                            <img src="images/logo-full.jpg" alt="The Kappu logo with the name written in English and in Kannada">
+                        </div>
+                        <div class="story-text reveal delay-1">
+                            <p>Kappu is a specialty coffee spot in HSR Layout, Bengaluru. It was launched on 14 June 2025 by Brew Lore.</p>
+                            <p>The word "Kappu" comes from Kannada (ಕಪ್ಪು) and means "black". The name celebrates black coffee.</p>
+                            <p>The logo adapts the Kannada letter ಕ into a modern symbol inspired by a coffee siphon.</p>
+                        </div>
+                    </div>
+
+                    <div class="story-grid">
+                        <article class="story-card reveal">
+                            <h3>Launch</h3>
+                            <p>Kappu opened on 14 June 2025 in HSR Layout.</p>
+                        </article>
+                        <article class="story-card reveal delay-1">
+                            <h3>Brew Lore</h3>
+                            <p>Kappu is the café by Brew Lore, the parent brand behind it.</p>
+                        </article>
+                        <article class="story-card reveal delay-2">
+                            <h3>Specialty coffee</h3>
+                            <p>The café focuses on specialty coffee and on different brewing techniques.</p>
+                        </article>
+                        <article class="story-card reveal delay-3">
+                            <h3>The space</h3>
+                            <p>A dark, minimalistic and industrial room with charcoal and dark grey interiors, warm ambient lighting, large windows, and indoor and outdoor seating. Coffee equipment is displayed as part of the interior.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== MENU ===== -->
+            <section class="section section-charcoal" id="menu">
+                <div class="container">
+                    <div class="section-heading reveal">
+                        <p class="eyebrow">Menu</p>
+                        <h2>Choose your cup</h2>
+                    </div>
+
+                    <div class="menu-tools reveal">
+                        <label for="menu-search" class="search-label">Search the menu</label>
+                        <input type="text" id="menu-search" class="search-input" placeholder="Try &quot;latte&quot; or &quot;cold brew&quot;">
+                    </div>
+
+                    <div class="tabs reveal" id="menu-tabs">
+                        <button type="button" class="tab-button active" id="tab-classic">Classic Coffees</button>
+                        <button type="button" class="tab-button" id="tab-manual">Manual Brews</button>
+                        <button type="button" class="tab-button" id="tab-cold">Cold Brews</button>
+                        <button type="button" class="tab-button" id="tab-espresso">Espresso Specials</button>
+                        <button type="button" class="tab-button" id="tab-matcha">Matcha</button>
+                        <button type="button" class="tab-button" id="tab-chocolate">Chocolate Drinks</button>
+                    </div>
+
+                    <p class="category-note" id="category-note"></p>
+
+                    <div class="card-grid" id="menu-grid"></div>
+                    <p class="no-results hidden" id="no-results">No drinks match your search.</p>
+
+                    <p class="small-note price-note">All prices are in rupees (₹).</p>
+
+                </div>
+            </section>
+
+            <!-- ===== GALLERY PREVIEW ===== -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-heading reveal">
+                        <p class="eyebrow">Inside Kappu</p>
+                        <h2>A look around</h2>
+                    </div>
+                    <div class="preview-grid reveal">
+                        <img src="images/cafe-interior.jpg" alt="Kappu interior with warm light along the dark walls" class="gallery-image">
+                        <img src="images/latte-art.jpg" alt="Latte art on a black Kappu saucer" class="gallery-image">
+                        <img src="images/cafe-counter.jpg" alt="The Kappu coffee counter under amber lamps" class="gallery-image">
+                    </div>
+                    <p class="center-text reveal"><a href="#gallery" class="button button-outline">See the full gallery</a></p>
+                </div>
+            </section>
+
+            <!-- ===== FINAL CALL TO ACTION ===== -->
+            <section class="section section-charcoal cta-section">
+                <div class="container center-text reveal">
+                    <h2>Your next cup is waiting.</h2>
+                    <div class="button-row button-row-center">
+                        <a href="#menu" class="button button-gold">Explore Menu</a>
+                        <a href="#contact" class="button button-outline">Find Us</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== OUR STORY ===== -->
+            <section class="section" id="story">
+                <div class="container">
+                    <div class="section-heading reveal">
+                        <p class="eyebrow">Our story</p>
+                        <h2>ಕಪ್ಪು means black</h2>
+                    </div>
+
+                    <div class="two-columns story-top">
+                        <div class="story-logo reveal">
+                            <img src="images/logo-full.jpg" alt="The Kappu logo with the name written in English and in Kannada">
+                        </div>
+                        <div class="story-text reveal delay-1">
+                            <p>Kappu is a specialty coffee spot in HSR Layout, Bengaluru. It was launched on 14 June 2025 by Brew Lore.</p>
+                            <p>The word "Kappu" comes from Kannada (ಕಪ್ಪು) and means "black". The name celebrates black coffee.</p>
+                            <p>The logo adapts the Kannada letter ಕ into a modern symbol inspired by a coffee siphon.</p>
+                        </div>
+                    </div>
+
+                    <div class="story-grid">
+                        <article class="story-card reveal">
+                            <h3>Launch</h3>
+                            <p>Kappu opened on 14 June 2025 in HSR Layout.</p>
+                        </article>
+                        <article class="story-card reveal delay-1">
+                            <h3>Brew Lore</h3>
+                            <p>Kappu is the café by Brew Lore, the parent brand behind it.</p>
+                        </article>
+                        <article class="story-card reveal delay-2">
+                            <h3>Specialty coffee</h3>
+                            <p>The café focuses on specialty coffee and on different brewing techniques.</p>
+                        </article>
+                        <article class="story-card reveal delay-3">
+                            <h3>The space</h3>
+                            <p>A dark, minimalistic and industrial room with charcoal and dark grey interiors, warm ambient lighting, large windows, and indoor and outdoor seating. Coffee equipment is displayed as part of the interior.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== MENU ===== -->
+            <section class="section section-charcoal" id="menu">
+                <div class="container">
+                    <div class="section-heading reveal">
+                        <p class="eyebrow">Menu</p>
+                        <h2>Choose your cup</h2>
+                    </div>
+
+                    <div class="menu-tools reveal">
+                        <label for="menu-search" class="search-label">Search the menu</label>
+                        <input type="text" id="menu-search" class="search-input" placeholder="Try &quot;latte&quot; or &quot;cold brew&quot;">
+                    </div>
+
+                    <div class="tabs reveal" id="menu-tabs">
+                        <button type="button" class="tab-button active" id="tab-classic">Classic Coffees</button>
+                        <button type="button" class="tab-button" id="tab-manual">Manual Brews</button>
+                        <button type="button" class="tab-button" id="tab-cold">Cold Brews</button>
+                        <button type="button" class="tab-button" id="tab-espresso">Espresso Specials</button>
+                        <button type="button" class="tab-button" id="tab-matcha">Matcha</button>
+                        <button type="button" class="tab-button" id="tab-chocolate">Chocolate Drinks</button>
+                    </div>
+
+                    <p class="category-note" id="category-note"></p>
+
+                    <div class="card-grid" id="menu-grid"></div>
+                    <p class="no-results hidden" id="no-results">No drinks match your search.</p>
+
+                    <p class="small-note price-note">All prices are in rupees (₹).</p>
+
+                    <!-- Printed menu details from the owner, kept separate from the online menu above -->
+                    <div class="cafe-menu reveal">
+                        <h3>In-café menu (for reference)</h3>
+                        <p class="small-note">These are the details on the printed menu at the café. They are shown for reference only and are separate from the online ordering menu above.</p>
+
+                        <h4>Manual Brews</h4>
+                        <table class="menu-table">
+                            <tr>
+                                <th>Brew</th>
+                                <th>Hot</th>
+                                <th>Iced</th>
+                            </tr>
+                            <tr>
+                                <td>Pour Over</td>
+                                <td>₹180</td>
+                                <td>₹200</td>
+                            </tr>
+                            <tr>
+                                <td>AeroPress</td>
+                                <td>₹180</td>
+                                <td>₹200</td>
+                            </tr>
+                            <tr>
+                                <td>Chemex</td>
+                                <td>₹180</td>
+                                <td>₹200</td>
+                            </tr>
+                            <tr>
+                                <td>French Press</td>
+                                <td>₹180</td>
+                                <td>₹200</td>
+                            </tr>
+                        </table>
+                        <p class="small-note">Ask us for available microlots and bean options.</p>
+
+                        <h4>Cold Brews</h4>
+                        <table class="menu-table">
+                            <tr>
+                                <th>Cold brew</th>
+                                <th>Price</th>
+                                <th>Details</th>
+                            </tr>
+                            <tr>
+                                <td>Classic Cold Brew</td>
+                                <td>₹220</td>
+                                <td>House brew, 24-hour steep.</td>
+                            </tr>
+                            <tr>
+                                <td>Barrel-Aged Cold Brew</td>
+                                <td>₹300</td>
+                                <td>Barrel-aged beans, 28-hour steep.</td>
+                            </tr>
+                            <tr>
+                                <td>Orange Cold Brew</td>
+                                <td>₹250</td>
+                                <td>Classic Cold Brew with in-house orange puree.</td>
+                            </tr>
+                            <tr>
+                                <td>Cranberry Cold Brew</td>
+                                <td>₹250</td>
+                                <td>Classic Cold Brew with cranberry juice.</td>
+                            </tr>
+                            <tr>
+                                <td>Coconut Cold Brew</td>
+                                <td>₹250</td>
+                                <td>Classic Cold Brew with coconut water.</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== GALLERY ===== -->
+            <section class="section" id="gallery">
+                <div class="container">
+                    <div class="section-heading reveal">
+                        <p class="eyebrow">Gallery</p>
+                        <h2>Inside Kappu</h2>
+                        <p>Click a photo to see it larger.</p>
+                    </div>
+                    <div class="gallery-grid">
+                        <div class="gallery-item reveal">
+                            <img src="images/cafe-interior.jpg" alt="Kappu interior with warm light along the dark walls" class="gallery-image">
+                            <p class="gallery-caption">The café interior</p>
+                        </div>
+                        <div class="gallery-item reveal delay-1">
+                            <img src="images/latte-art.jpg" alt="A heart-shaped latte art cappuccino on a black Kappu saucer" class="gallery-image">
+                            <p class="gallery-caption">Latte art</p>
+                        </div>
+                        <div class="gallery-item reveal delay-2">
+                            <img src="images/cafe-counter.jpg" alt="The Kappu coffee counter under amber lamps" class="gallery-image">
+                            <p class="gallery-caption">The counter</p>
+                        </div>
+                        <div class="gallery-item reveal delay-3">
+                            <img src="images/coffee-shelf.jpg" alt="Shelves with brewing equipment and bags of coffee beans" class="gallery-image">
+                            <p class="gallery-caption">Brewing gear and beans</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== CONTACT ===== -->
+            <section class="section section-charcoal" id="contact">
+                <div class="container">
+                    <div class="section-heading reveal">
+                        <p class="eyebrow">Contact</p>
+                        <h2>Come say hello</h2>
+                    </div>
+
+                    <div class="two-columns">
+                        <div class="contact-details reveal">
+                            <h3>Kappu</h3>
+                            <p>552, 15th Cross, Agaram, 16th Main Road, HSR Layout, Bengaluru, Karnataka, India.</p>
+                            <p>Phone: +91 96637 26634</p>
+                            <p>Email: okappuhsr@gmail.com</p>
+                            <p>Instagram: @kappubybrewlore</p>
+                            <p>Opening hours: 8:15 AM – 9:45 PM</p>
+                            <p class="small-note">Hours as listed on Zomato, pending owner confirmation.</p>
+
+                            <div class="button-row">
+                                <a href="tel:+919663726634" class="button button-gold">Call Now</a>
+                                <a href="mailto:okappuhsr@gmail.com" class="button button-outline">Email Us</a>
+                                <a href="https://www.instagram.com/kappubybrewlore/" target="_blank" rel="noopener" class="button button-outline">Instagram</a>
+                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Kappu+HSR+Bangalore" target="_blank" rel="noopener" class="button button-outline">Get Directions</a>
+                            </div>
+                        </div>
+
+                        <form class="form-box reveal delay-1" id="contact-form" novalidate>
+                            <h3>Send us a message</h3>
+
+                            <div class="form-field">
+                                <label for="cf-name">Full name</label>
+                                <input type="text" id="cf-name">
+                                <span class="field-error" id="cf-name-error"></span>
+                            </div>
+                            <div class="form-field">
+                                <label for="cf-email">Email</label>
+                                <input type="text" id="cf-email">
+                                <span class="field-error" id="cf-email-error"></span>
+                            </div>
+                            <div class="form-field">
+                                <label for="cf-mobile">Mobile number</label>
+                                <input type="text" id="cf-mobile">
+                                <span class="field-error" id="cf-mobile-error"></span>
+                            </div>
+                            <div class="form-field">
+                                <label for="cf-message">Message</label>
+                                <textarea id="cf-message" rows="4"></textarea>
+                                <span class="field-error" id="cf-message-error"></span>
+                            </div>
+
+                            <button type="submit" class="button button-gold">Send message</button>
+                            <p class="form-success" id="contact-success"></p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ========== CHECKOUT (full-page-style view, hidden until needed) ========== -->
+    <section class="section checkout hidden" id="checkout-view">
+        <div class="container">
+            <button type="button" class="text-button" id="checkout-back">← Back to the menu</button>
+            <div class="section-heading">
+                <p class="eyebrow">Checkout</p>
+                <h2>Your order request</h2>
+            </div>
+
+            <div class="checkout-layout">
+
+                <!-- Left side: the form -->
+                <form class="form-box" id="checkout-form" novalidate>
+
+                    <h3>1. Your details</h3>
+                    <div class="form-field">
+                        <label for="co-name">Full name *</label>
+                        <input type="text" id="co-name">
+                        <span class="field-error" id="co-name-error"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="co-mobile">Mobile number *</label>
+                        <input type="text" id="co-mobile" placeholder="10 digits">
+                        <span class="field-error" id="co-mobile-error"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="co-email">Email address *</label>
+                        <input type="text" id="co-email">
+                        <span class="field-error" id="co-email-error"></span>
+                    </div>
+
+                    <h3>2. Order type</h3>
+                    <div class="radio-row">
+                        <label class="radio-option" for="type-takeaway">
+                            <input type="radio" name="order-type" id="type-takeaway" checked>
+                            <span>Takeaway</span>
+                        </label>
+                        <label class="radio-option" for="type-delivery">
+                            <input type="radio" name="order-type" id="type-delivery">
+                            <span>Home Delivery</span>
+                        </label>
+                    </div>
+
+                    <!-- Shown only for Takeaway -->
+                    <div id="takeaway-fields">
+                        <div class="form-field">
+                            <label for="co-time">Preferred collection time *</label>
+                            <input type="time" id="co-time">
+                            <span class="field-error" id="co-time-error"></span>
+                        </div>
+                    </div>
+
+                    <!-- Shown only for Home Delivery -->
+                    <div id="delivery-fields" class="hidden">
+                        <div class="form-field">
+                            <label for="co-house">House / Flat number *</label>
+                            <input type="text" id="co-house">
+                            <span class="field-error" id="co-house-error"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="co-street">Street address *</label>
+                            <input type="text" id="co-street">
+                            <span class="field-error" id="co-street-error"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="co-area">Area *</label>
+                            <input type="text" id="co-area">
+                            <span class="field-error" id="co-area-error"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="co-landmark">Landmark (optional)</label>
+                            <input type="text" id="co-landmark">
+                        </div>
+                        <div class="form-field">
+                            <label for="co-city">City *</label>
+                            <input type="text" id="co-city">
+                            <span class="field-error" id="co-city-error"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="co-pin">PIN code *</label>
+                            <input type="text" id="co-pin" placeholder="6 digits">
+                            <span class="field-error" id="co-pin-error"></span>
+                        </div>
+                    </div>
+
+                    <h3>3. Payment preference</h3>
+                    <div class="radio-row">
+                        <label class="radio-option" for="pay-confirm">
+                            <input type="radio" name="payment" id="pay-confirm" checked>
+                            <span>[PAYMENT METHOD TO CONFIRM]</span>
+                        </label>
+                    </div>
+                    <p class="small-note">No card details are collected on this website and no payment is taken here. Payment methods will be added once the owner confirms them.</p>
+
+                    <span class="field-error" id="checkout-error"></span>
+                    <button type="submit" class="button button-gold button-wide">Place order request</button>
+                </form>
+
+                <!-- Right side: the order summary -->
+                <div class="summary-box">
+                    <h3>Order summary</h3>
+                    <ul class="summary-list" id="summary-list"></ul>
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">₹0</span>
+                    </div>
+                    <p class="small-note hidden" id="summary-delivery">Delivery charge: to be confirmed by Kappu.</p>
+                    <div class="total-row total-row-big">
+                        <span>Total</span>
+                        <span id="summary-total">₹0</span>
+                    </div>
+                    <p class="small-note" id="summary-pending"></p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <img src="images/logo.png" alt="Kappu logo" class="footer-logo">
+                <p class="small-note">Kappu by Brew Lore</p>
+            </div>
+            <div>
+                <p>552, 15th Cross, Agaram, 16th Main Road, HSR Layout, Bengaluru, Karnataka, India.</p>
+                <p><a href="https://www.instagram.com/kappubybrewlore/" target="_blank" rel="noopener" class="text-link">@kappubybrewlore</a></p>
+            </div>
+            <div>
+                <p class="small-note">A university web development project. This is not the official Kappu website and orders sent from it are requests only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== CART PANEL (slides in from the right) ========== -->
+    <div class="overlay" id="cart-overlay"></div>
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h3>Your cart</h3>
+            <button type="button" class="close-button" id="cart-close" aria-label="Close the cart">✕</button>
+        </div>
+        <ul class="cart-list" id="cart-list"></ul>
+        <p class="empty-message" id="cart-empty">Your cart is empty.</p>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">₹0</span>
+            </div>
+            <div class="total-row total-row-big">
+                <span>Total</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <p class="small-note" id="cart-pending"></p>
+            <div class="button-row">
+                <button type="button" class="button button-outline" id="cart-continue">Continue browsing</button>
+                <button type="button" class="button button-gold" id="cart-checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ADD-TO-CART CONFIRMATION POP-UP ========== -->
+    <div class="toast" id="toast">
+        <span id="toast-text"></span>
+    </div>
+
+    <!-- ========== ORDER CONFIRMATION POP-UP ========== -->
+    <div class="modal-backdrop" id="order-modal">
+        <div class="modal-box">
+            <h3>Order request ready</h3>
+            <p class="modal-warning">This is an order request. It is not confirmed until Kappu acknowledges it.</p>
+            <div class="order-summary-text" id="order-summary-text"></div>
+            <div class="button-row">
+                <button type="button" class="button button-gold" id="send-order-email">Send request by email</button>
+                <button type="button" class="button button-outline" id="close-order-modal">Close</button>
+            </div>
+            <p class="small-note">The email button opens your email app with the order filled in. Press send there to reach Kappu.</p>
+        </div>
+    </div>
+
+    <!-- ========== PHOTO ENLARGEMENT ========== -->
+    <div class="lightbox" id="lightbox">
+        <button type="button" class="close-button lightbox-close" id="lightbox-close" aria-label="Close the photo">✕</button>
+        <img src="images/latte-art.jpg" alt="" id="lightbox-image">
+    </div>
+
+    <!-- ========== STICKY ORDER BUTTON ========== -->
+    <a href="#menu" class="sticky-order" id="sticky-order">Order Now</a>
+
+    <!-- JavaScript at the bottom of the body -->
+    <script src="script.js"></script>
+</body>
+</html>
